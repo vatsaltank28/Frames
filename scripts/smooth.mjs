@@ -1,0 +1,8 @@
+import { chromium } from 'playwright-core';
+const b=await chromium.launch({channel:'chrome',headless:false,args:['--window-position=0,0','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding']});
+for(const [n,w,h,thr] of [['warm-up',1720,800,1],['desktop',1720,800,1],['phone (4x slower processor)',390,780,4]]){const c=await b.newContext({viewport:{width:w,height:h},isMobile:thr>1,hasTouch:thr>1});const g=await c.newPage();await g.addInitScript(()=>{sessionStorage.seen=1});await g.goto('http://localhost:4173/');await g.waitForTimeout(2500);
+ const s=await c.newCDPSession(g);if(thr>1)await s.send('Emulation.setCPUThrottlingRate',{rate:thr});
+ await g.evaluate(()=>{window.F=[];let l=performance.now();const t=n=>{const m=scrollY+innerHeight/2,e=[...document.querySelectorAll('main>section')].find(e=>m<e.offsetTop+e.offsetHeight);F.push([e?.className.split(' ')[0]||'end',n-l]);l=n;requestAnimationFrame(t)};requestAnimationFrame(t)});
+ await g.mouse.move(w/2,h/2);const t0=Date.now();while(Date.now()-t0<19000){if(thr>1)await g.evaluate(()=>scrollBy(0,110));else await g.mouse.wheel(0,120);await g.waitForTimeout(thr>1?35:55);if(await g.evaluate(()=>scrollY+innerHeight>document.documentElement.scrollHeight-700))break;}
+ const r=await g.evaluate(()=>{const o={};for(const [k,d] of F.slice(5))(o[k]??=[]).push(d);return Object.entries(o).map(([k,a])=>{a.sort((x,y)=>x-y);return `${k}: ${Math.round(1000/(a.reduce((x,y)=>x+y)/a.length))}fps avg, 95% under ${a[Math.floor(a.length*.95)].toFixed(0)}ms, worst ${a.at(-1).toFixed(0)}ms`})});console.log(n+'\n  '+r.join('\n  '));await c.close();}
+await b.close();

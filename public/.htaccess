@@ -1,0 +1,10 @@
+# Apache: redirects from the old PHP pages, clean URLs, caching
+ErrorDocument 404 /404.html
+RedirectMatch 301 ^/index\.php$ /
+RedirectMatch 301 ^/(about|culture|careers|contact)\.php$ /$1
+RedirectMatch 301 ^/(work|work-index|our-archive)\.php$ /shows
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|css|woff2|webp|mp4)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>
