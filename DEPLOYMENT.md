@@ -15,3 +15,6 @@
 The site must sit at the root of the domain. The address used in search tags and the sitemap is `SITE` in `src/data.js`.
 
 To go back, restore the backup.
+
+## Netlify
+`netlify.toml` sets the build command, the `dist` folder, the Node version and the old `.php` redirects. Connect the GitHub repository and Netlify does the rest on every push. If you upload by hand instead, upload the `dist` folder, never the project folder: the project folder shows a blank page.

@@ -1,0 +1,41 @@
+# Netlify must build the site and serve dist/. Serving the repository itself shows a blank page.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Old PHP addresses (the same redirects as public/.htaccess, which Netlify ignores)
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/about.php"
+  to = "/about"
+  status = 301
+[[redirects]]
+  from = "/culture.php"
+  to = "/culture"
+  status = 301
+[[redirects]]
+  from = "/careers.php"
+  to = "/careers"
+  status = 301
+[[redirects]]
+  from = "/contact.php"
+  to = "/contact"
+  status = 301
+[[redirects]]
+  from = "/work.php"
+  to = "/shows"
+  status = 301
+[[redirects]]
+  from = "/work-index.php"
+  to = "/shows"
+  status = 301
+[[redirects]]
+  from = "/our-archive.php"
+  to = "/shows"
+  status = 301
