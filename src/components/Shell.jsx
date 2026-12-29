@@ -51,7 +51,7 @@ export function Behaviour() {
   const { pathname, hash } = useLocation(); const first = useRef(true); const [wipe, setWipe] = useState(0);
   useEffect(() => { window.__up = 1; return startLenis(); }, []);
   useEffect(() => {
-    document.title = (meta[pathname] || ['Page not found | Frames Production Company'])[0];
+    document.title = (meta[pathname.replace(/\/+$/, '') || '/'] || ['Page not found | Frames Production Company'])[0];
     if (!first.current) { scrollTo(0, true); if (canMove()) setWipe(n => n + 1); document.getElementById('main')?.focus({ preventScroll: true }); }
     first.current = false;
     const t = setTimeout(() => { ScrollTrigger.refresh(); if (hash) { const n = document.getElementById(hash.slice(1)); if (n) scrollTo(n.getBoundingClientRect().top + scrollY - 70, true); } }, 120);
